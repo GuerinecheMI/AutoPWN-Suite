@@ -271,7 +271,9 @@ def SearchKeyword(keyword: str, log, apiKey=None, *, lookup=None, cpes=()) -> li
     return []
 
 
-def SearchSploits(HostArray: list, log, console, console2, apiKey=None, *, lookup=None, scan_result=None) -> list:
+def SearchSploits(HostArray: list, log, console, console2, apiKey=None, *, lookup=None, scan_result=None,
+                  on_found=None) -> list:
+    """Search and print the CVEs of the services; `on_found(keyword, cves)` also receives each result."""
     if not HostArray:
         return []
     VulnsArray = []
@@ -318,6 +320,8 @@ def SearchSploits(HostArray: list, log, console, console2, apiKey=None, *, looku
             status.stop()
             if len(ApiResponseCVE) == 0:
                 continue
+            if on_found is not None:
+                on_found(keyword, ApiResponseCVE)
 
             if not printed_banner:
                 banner(_("Possible vulnerabilities for {target}").format(target=target), "red", console)

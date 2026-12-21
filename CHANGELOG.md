@@ -14,12 +14,17 @@ existing release summaries; they do not retroactively claim artifact signing.
   runs in evade mode with `mode = normal` in the file, and a flag typed with its default value (`--mode normal`)
   wins too. The file used to replace every typed flag. A command that relies on the file overriding a flag must
   drop that flag. The installed daemon passes only `-c`, so its scans are unchanged (#134).
+- `--output-type json` (INI `output_type = json`, also offered by the daemon's configuration wizard) saves a CLI or
+  daemon scan as JSON in the structure of the dashboard's scan export: target, status, hosts with their ports and
+  CVEs, web findings and coverage. The other output types are unchanged (#142).
 
 ### Security changes
 
 - A config file no longer cancels a restriction typed on the command line, such as `--offline` with
   `offline = false` or `--web-host 127.0.0.1` with `host = 0.0.0.0` in the file. A typed `--insecure-tls` likewise
   wins over `insecure_tls = false` in the file (#134).
+- The JSON report redacts the target like the dashboard's export (`redact_target`), holds no API key, email password
+  or webhook URL, and records the class of an exception instead of its text (#142).
 
 ## [2.11.1-rc.1] - 2026-12-18
 
